@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions | Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>💰 Expense Tracker</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="transactions.html">Transactions</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </div>
+
+    <div class="main">
+        <h2>Transactions</h2>
+        <div class="filters">
+            <input id="searchText" placeholder="Search amount, category or date" oninput="applyFilters()">
+            <select id="filterCategory" onchange="applyFilters()">
+                <option value="">All Categories</option>
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Entertainment</option>
+                <option>Others</option>
+            </select>
+            <input type="date" id="fromDate" aria-label="From date" onchange="applyFilters()">
+            <input type="date" id="toDate" aria-label="To date" onchange="applyFilters()">
+            <button onclick="applyFilters()">Apply</button>
+            <button onclick="resetFilters()">Reset</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Amount (₹)</th><th>Category</th><th>Date</th><th>Actions</th></tr></thead>
+                <tbody id="transactions"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

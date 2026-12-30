@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>💰 Expense Tracker</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="transactions.html">Transactions</a>
+        <a class="active" href="analytics.html">Analytics</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </div>
+
+    <div class="main">
+        <h2>Analytics</h2>
+        <div class="charts-row">
+            <div class="chart-box pie-box">
+                <h3>Expense Categories</h3>
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="analytics-chart-column">
+                <div class="analytics-top">
+                    <select id="chartType" onchange="loadAnalytics()">
+                        <option value="month">Monthly View</option>
+                        <option value="year">Yearly View</option>
+                    </select>
+                </div>
+                <div class="chart-box">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
